@@ -1,0 +1,19 @@
+{{- /* Remove only the former stock AstroCommunity spec, not local overrides. */ -}}
+{{- $relative := ".config/nvim/lua/plugins/community.lua" -}}
+{{- $legacy := joinPath .chezmoi.destDir $relative -}}
+{{- $safe := true -}}
+{{- $parent := .chezmoi.destDir -}}
+{{- range list ".config" "nvim" "lua" "plugins" -}}
+{{- if $safe -}}
+{{- $parent = joinPath $parent . -}}
+{{- $info := lstat $parent -}}
+{{- $safe = and (not (empty $info)) (eq $info.type "dir") -}}
+{{- end -}}
+{{- end -}}
+{{- if $safe -}}
+{{- with lstat $legacy -}}
+{{- if and (eq .type "file") (eq (include $legacy | sha256sum) "69dbf39bb7aa77964460a7ae82d015607b6824b44ec1bf7a8a3f7cfded61c09e") -}}
+{{ $relative }}
+{{ end -}}
+{{ end -}}
+{{ end -}}
