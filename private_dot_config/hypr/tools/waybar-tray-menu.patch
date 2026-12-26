@@ -1,0 +1,17 @@
+diff --git a/src/modules/sni/item.cpp b/src/modules/sni/item.cpp
+--- a/src/modules/sni/item.cpp
++++ b/src/modules/sni/item.cpp
+@@ -578,9 +578,11 @@ void Item::validateMenu() {
+     return;
+   }
+ 
++  // Some DBusMenu providers (including Blueman) omit the Version property.
++  // Probe the menu operation itself so those valid menus remain usable.
+   auto parameters =
+-      Glib::VariantContainerBase(g_variant_new("(ss)", DBUSMENU_INTERFACE, "Version"));
+-  proxy_->get_connection()->call(menu, "org.freedesktop.DBus.Properties", "Get", parameters,
++      Glib::VariantContainerBase(g_variant_new("(iias)", 0, 0, nullptr));
++  proxy_->get_connection()->call(menu, DBUSMENU_INTERFACE, "GetLayout", parameters,
+                                  sigc::bind(sigc::mem_fun(*this, &Item::menuProbeReady), menu),
+                                  cancellable_, bus_name);
+ }

@@ -48,7 +48,7 @@ start_recording() {
   local geom="${1:-}"
   local out="${OUT_DIR}/cap-$(date +%Y%m%d-%H%M%S).mp4"
 
-  local args=(-f "$out")
+  local args=(-a -f "$out")
   if [[ -n "$geom" ]]; then
     args+=(-g "$geom")
   elif command -v jq >/dev/null 2>&1; then

@@ -18,7 +18,7 @@ hl.config({ ["general.gaps_out"] = 4 })
 hl.config({ ["general.col.active_border"] = "rgba(00000000)" })
 hl.config({ ["general.col.inactive_border"] = v.color10 })
 
-hl.config({ ["decoration.rounding"] = 10 })
+hl.config({ ["decoration.rounding"] = 0 })
 
 hl.config({ ["decoration.active_opacity"] = 1.0 })
 hl.config({ ["decoration.inactive_opacity"] = 0.9 })

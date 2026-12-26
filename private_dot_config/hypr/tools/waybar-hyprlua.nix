@@ -8,6 +8,11 @@ in pkgs.waybar.overrideAttrs (old: {
     rev = "8ebc788e802b1bf0d96b53e4b3815a9cee8a67c9";
   };
   buildInputs = old.buildInputs ++ [ pkgs.modemmanager ];
+  # Keep GTK hover timers intact during frequent window-title IPC events.
+  patches = (old.patches or []) ++ [
+    ./waybar-workspace-hover.patch
+    ./waybar-tray-menu.patch
+  ];
   # This desktop uses custom/cava_mviz + the existing external cava process.
   # Upstream's optional integrated libcava >= 1.0 is not in this nixpkgs.
   mesonFlags = old.mesonFlags ++ [ "-Dcava=disabled" ];

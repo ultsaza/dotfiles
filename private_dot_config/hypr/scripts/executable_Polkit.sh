@@ -2,6 +2,11 @@
 # /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
 # This script starts the first available Polkit agent from a list of possible locations
 
+# Keep the authentication dialog away from incompatible shared font caches.
+cache_root=${XDG_CACHE_HOME:-$HOME/.cache}
+export XDG_CACHE_HOME="$cache_root/polkit-private"
+install -d -m 700 "$XDG_CACHE_HOME" || exit 1
+
 # List of potential Polkit agent file paths
 polkit=(
   "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
